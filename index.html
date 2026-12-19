@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pelû · Support</title><link rel="icon" href="peacock.png"><link rel="stylesheet" href="style.css"><style>header,nav,footer{flex-wrap:wrap;row-gap:12px}nav{justify-content:center}@media(max-width:500px){header{flex-direction:column}nav{width:100%;justify-content:space-between;font-size:13px;gap:6px}button{padding:6px}footer{gap:10px;justify-content:center}}</style></head>
+<body><header><a href="index.html" data-local><img width="103" src="wordmark.png" alt="Pelû"></a><nav><a href="features.html" data-local><span lang="de">Funktionen</span><span lang="en">Features</span><span lang="fr">Fonctionnalités</span></a><a href="#help">Support</a><div><button>DE</button><button>EN</button><button>FR</button></div></nav></header>
+<main><section class="intro"><h1><span lang="en">Simply beautiful.</span><span lang="de">Einfach schön.</span><span lang="fr">Tout simplement belle.</span> <em><span lang="en">Beautifully simple.</span><span lang="de">Schön einfach.</span><span lang="fr">Belle de simplicité.</span></em></h1><p><span lang="en">Notes, photos and little lists for iPhone.</span><span lang="de">Notizen, Fotos und kleine Listen fürs iPhone.</span><span lang="fr">Notes, photos et petites listes sur iPhone.</span></p>
+<a class="cta" href="mailto:pelu@merve.sh"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg><span lang="en">Contact support</span><span lang="de">Support kontaktieren</span><span lang="fr">Contacter le support</span></a></section>
+<div class="pair"><figure><figcaption><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg>Soft Dark</figcaption><div class="frame"><div class="phone"><img src="notes.jpg" alt="Pelû dashboard"></div></div></figure><figure><figcaption><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>Sand</figcaption><div class="frame"><div class="phone"><img src="lake.jpg" alt="Lake Braies photo note"></div></div></figure></div><section id="help"><h2><span lang="en">A little help.</span><span lang="de">Kurze Hilfe.</span><span lang="fr">Un coup de main.</span></h2><details><summary><span lang="en">Where are my notes?</span><span lang="de">Wo sind meine Notizen?</span><span lang="fr">Où sont mes notes ?</span></summary><p><span lang="en">In All, touch and hold a note and choose Info. By default, look in Files › On My iPhone › Pelû.</span><span lang="de">Halte in „Alle“ eine Notiz gedrückt und tippe auf „Info“. Standardmässig findest du sie unter Dateien › Auf meinem iPhone › Pelû.</span><span lang="fr">Dans Toutes les notes, appuie longuement sur une note et choisis Infos. Par défaut, ouvre Fichiers › Sur mon iPhone › Pelû.</span></p></details><details><summary><span lang="en">How do I share photos with my text?</span><span lang="de">Wie teile ich Text mit Fotos?</span><span lang="fr">Comment partager le texte et les photos ?</span></summary><p><span lang="en">Select your notes and export as PDF. Choose TXT for just the words or Pelû to keep editing.</span><span lang="de">Wähle die Notizen aus und exportiere sie als PDF. TXT enthält nur Text. Im Pelû-Format kannst du weiterschreiben.</span><span lang="fr">Sélectionne les notes et exporte-les en PDF. Choisis TXT pour le texte seul ou Pelû pour continuer à écrire.</span></p></details><details><summary><span lang="en">Can I undo a deletion?</span><span lang="de">Wie hole ich eine Notiz zurück?</span><span lang="fr">Comment récupérer une note ?</span></summary><p><span lang="en">Restore your note from Trash within 30 days.</span><span lang="de">Du kannst die Notiz 30 Tage lang aus dem Papierkorb wiederherstellen.</span><span lang="fr">Tu as 30 jours pour restaurer une note depuis la corbeille.</span></p></details><details><summary><span lang="en">Moving to a new iPhone?</span><span lang="de">Neues iPhone?</span><span lang="fr">Tu changes d’iPhone ?</span></summary><p><span lang="en">Remove note locks on your old phone before switching devices or removing your passcode. Export your notes, keep the unprotected copies somewhere safe and check them before deleting the app.</span><span lang="de">Entferne zuerst die Notizsperren auf dem alten iPhone. Exportiere die Notizen und prüfe die Kopien, bevor du die App löschst. Bewahre Exporte sicher auf, sie sind ungeschützt.</span><span lang="fr">Retire les verrous sur ton ancien iPhone avant de changer d’appareil ou de supprimer ton code. Vérifie tes copies avant de supprimer l’app. Garde tes exports en lieu sûr, ils ne sont pas protégés.</span></p></details></section></main>
+<footer>© 2026 Pelû <a href="mailto:pelu@merve.sh">pelu@merve.sh</a><a href="privacy.html" data-local><span lang="de">Datenschutz</span><span lang="en">Privacy</span><span lang="fr">Confidentialité</span></a></footer>
+<script>
+const langs=['de','en','fr'];
+const buttons=document.querySelectorAll('nav button');
+function setLang(l) {
+  document.documentElement.lang=l;
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.textContent.toLowerCase()===l)));
+  document.querySelectorAll('[data-local]').forEach(a=>{
+    const u=new URL(a.href);
+    u.searchParams.set('lang',l);
+    a.href=u.href;
+  });
+  if(document.querySelector('.features')) document.title='Pelû · '+document.querySelector('h1 span[lang="'+l+'"]').textContent;
+}
+buttons.forEach(b=>b.onclick=()=>{
+  const l=b.textContent.toLowerCase();
+  setLang(l);
+  const u=new URL(location.href);
+  u.searchParams.set('lang',l);
+  history.replaceState(null,'',u);
+});
+const requested=new URLSearchParams(location.search).get('lang');
+setLang(langs.includes(requested)?requested:'en');
+</script></body></html>
